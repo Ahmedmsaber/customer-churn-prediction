@@ -30,8 +30,14 @@ The project covers the full workflow:
 
 Churn is heavily concentrated among new customers (short tenure), month-to-month contracts and fiber-optic subscribers.
 
-![Churn by contract](images/churn_by_contract.png)
-![Tenure by churn](images/tenure_by_churn.png)
+**Churn rate by tenure band:**
+
+| Tenure | Churn rate |
+|---|---|
+| 0–12 months | 39.7% |
+| 13–24 months | 28.4% |
+| 25–48 months | 19.0% |
+| 49–72 months | 10.2% |
 
 ## Results
 
@@ -45,9 +51,18 @@ Test set: 1,407 customers (stratified 20% split, `random_state=42`).
 
 Logistic Regression was the best model on this dataset — a useful reminder that a well-prepared linear model can beat ensembles on tabular data of this size. Its confusion matrix (threshold 0.5): 917 true negatives, 215 true positives, 116 false positives, 159 false negatives. The strongest single predictor was **tenure** (longer-tenured customers churn far less), followed by contract type and total charges.
 
-![ROC curves](images/roc_curves.png)
-![Confusion matrix](images/confusion_matrix.png)
-![Feature importance](images/feature_importance.png)
+**Confusion matrix — Logistic Regression (threshold 0.5):**
+
+| | Predicted: stays | Predicted: churns |
+|---|---|---|
+| **Actually stays** | 917 | 116 |
+| **Actually churns** | 159 | 215 |
+
+**Most influential features (Logistic Regression):**
+
+- **Tenure** — the strongest single predictor; longer-tenured customers churn far less
+- **Contract type**
+- **Total charges**
 
 ## Conclusion
 
